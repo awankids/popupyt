@@ -1,4 +1,5 @@
 node_modules/
+_metadata/
 .DS_Store
 Thumbs.db
 *.log
