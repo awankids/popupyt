@@ -1,0 +1,16 @@
+{
+  "name": "popup-yt",
+  "version": "1.0.0",
+  "description": "Chrome Extension khusus YouTube tanpa build step (pure Vanilla JS) dengan 3 fitur utama: 1. **Double-Click Video → Popup Transparan**: Klik 2x thumbnail atau judul video (termasuk Shorts) untuk memutar langsung di popup mengambang berlatar transparan yang bisa digeser, diubah ukurannya, dan diatur transparansinya sambil tetap melihat/scroll YouTube di belakangnya. 2. **AdBlock Iklan YouTube (3 Lapis)**: Network blocking (`declarativeNetRequest`), pembersih payload iklan player (`MAIN` world), CSS cosmetic filter, serta fallback auto-skip/mute iklan video. 3. **Mini Video Saat Browser di-Minimize**:    - **Auto Mini Pop-out**: Otomatis memunculkan jendela mini video tersinkronisasi timestamp ketika jendela Chrome yang sedang memutar YouTube di-minimize.    - **Picture-in-Picture (PiP Always-on-Top)**: 1-klik tombol **PiP** di popup / player YouTube (atau tekan `Alt+P`) agar video tetap mengambang di atas aplikasi lain meski Chrome di-minimize.    - **Auto-PiP saat Pindah Tab**: Menggunakan Media Session API (`enterpictureinpicture`).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "motion": "^15.0.3"
+  }
+}

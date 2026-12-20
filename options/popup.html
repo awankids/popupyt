@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Float & AdBlock</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">▶</div>
+      <div>
+        <h1>YT Float &amp; AdBlock</h1>
+        <p class="subtitle">Popup Transparan • AdBlock • Mini Video</p>
+      </div>
+    </div>
+    <div class="stat-pill" title="Total iklan yang diblokir / dilewati">
+      <span class="stat-num" id="blocked-count">0</span>
+      <span class="stat-label">iklan</span>
+    </div>
+  </header>
+
+  <div class="plan-banner" id="plan-banner">
+    <div class="plan-banner-left">
+      <span class="plan-badge" id="plan-badge">PRO</span>
+      <span class="plan-sub" id="plan-sub">Semua fitur Pro aktif</span>
+    </div>
+    <div class="plan-banner-actions">
+      <button type="button" class="plan-cta" id="btn-start-trial-popup" hidden>Mulai Trial</button>
+      <button type="button" class="admin-open-btn" id="btn-open-admin" title="Buka Halaman Admin Panel">⚙ Admin</button>
+    </div>
+  </div>
+
+  <main class="content">
+    <section class="group">
+      <div class="group-title">Popup Video Transparan</div>
+
+      <label class="row" data-feature-key="dblclickPopup">
+        <div class="row-info">
+          <span class="row-title">Double-Click Buka Popup</span>
+          <span class="row-desc">Klik 2x thumbnail YouTube tanpa buka halaman</span>
+        </div>
+        <input type="checkbox" class="toggle" id="dblclickEnabled" />
+      </label>
+
+      <label class="row" data-feature-key="dblclickPopup">
+        <div class="row-info">
+          <span class="row-title">Alt + Klik Instan</span>
+          <span class="row-desc">Tahan Alt lalu klik 1x untuk langsung buka popup</span>
+        </div>
+        <input type="checkbox" class="toggle" id="altClickEnabled" />
+      </label>
+
+      <label class="row" data-feature-key="dblclickPopup">
+        <div class="row-info">
+          <span class="row-title">Tembus Scroll di Belakang Popup</span>
+          <span class="row-desc">Tetap bisa scroll YouTube di belakang meski backdrop blur</span>
+        </div>
+        <input type="checkbox" class="toggle" id="transparentBackdrop" />
+      </label>
+
+      <label class="row" data-feature-key="autoHideHeader">
+        <div class="row-info">
+          <span class="row-title">Auto-Hide Header (Frameless)</span>
+          <span class="row-desc">Sembunyikan bar atas otomatis saat kursor keluar</span>
+        </div>
+        <input type="checkbox" class="toggle" id="autoHideHeader" />
+      </label>
+
+      <label class="row" data-feature-key="rememberBounds">
+        <div class="row-info">
+          <span class="row-title">Ingat Posisi &amp; Ukuran</span>
+          <span class="row-desc">Simpan lokasi &amp; ukuran popup terakhir</span>
+        </div>
+        <input type="checkbox" class="toggle" id="rememberBounds" />
+      </label>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Blur Backdrop Popup</span>
+          <span class="slider-val" id="backdropBlurVal">40%</span>
+        </div>
+        <input type="range" id="backdropBlur" min="0" max="100" step="1" value="40" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Jeda Deteksi Double-Click</span>
+          <span class="slider-val" id="dblclickDelayVal">320 ms</span>
+        </div>
+        <input type="range" id="dblclickDelay" min="180" max="550" step="10" value="320" />
+      </div>
+
+      <label class="row">
+        <div class="row-info">
+          <span class="row-title">Animasi Transisi (Motion)</span>
+          <span class="row-desc">Transisi spring halus saat buka/tutup popup, menu &amp; snap</span>
+        </div>
+        <input type="checkbox" class="toggle" id="motionEnabled" />
+      </label>
+
+      <div class="seg-row" id="motionPresetRow">
+        <span class="seg-label">Gaya Transisi Motion</span>
+        <div class="seg-group" id="motionPresetGroup">
+          <button type="button" class="seg-btn" data-val="spring" title="Spring kenyal modern">Spring</button>
+          <button type="button" class="seg-btn" data-val="smooth" title="Halus & elegan">Smooth</button>
+          <button type="button" class="seg-btn" data-val="snappy" title="Cepat & responsif">Snappy</button>
+          <button type="button" class="seg-btn" data-val="off" title="Tanpa animasi">Off</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-title">AdBlock YouTube</div>
+
+      <label class="row" data-feature-key="adblock">
+        <div class="row-info">
+          <span class="row-title">Blokir Iklan YouTube</span>
+          <span class="row-desc">Network DNR + Prune Payload + Auto-Skip</span>
+        </div>
+        <input type="checkbox" class="toggle" id="adblockEnabled" />
+      </label>
+    </section>
+
+    <section class="group">
+      <div class="group-title">Kontrol Media Pro</div>
+
+      <div class="slider-row" data-feature-key="speed4x">
+        <div class="slider-head">
+          <span class="row-title-sm">Kecepatan Default</span>
+          <span class="slider-val" id="defaultSpeedVal">1×</span>
+        </div>
+        <input type="range" id="defaultSpeed" min="0.5" max="4" step="0.25" value="1" />
+      </div>
+
+      <div class="slider-row" data-feature-key="volumeBooster">
+        <div class="slider-head">
+          <span class="row-title-sm">Volume Booster Default</span>
+          <span class="slider-val" id="defaultBoostVal">100%</span>
+        </div>
+        <input type="range" id="defaultBoost" min="100" max="300" step="10" value="100" />
+      </div>
+
+      <div class="seg-row" data-feature-key="spatialAudio">
+        <span class="seg-label row-title-sm">Spatial Audio 3D (Dolby)</span>
+        <div class="seg-group" id="spatialModeGroup">
+          <button type="button" class="seg-btn" data-val="off">Off</button>
+          <button type="button" class="seg-btn" data-val="cinema">Cinema</button>
+          <button type="button" class="seg-btn" data-val="music">Music</button>
+          <button type="button" class="seg-btn" data-val="voice">Voice</button>
+          <button type="button" class="seg-btn" data-val="gaming">3D</button>
+          <button type="button" class="seg-btn" data-val="8d">8D</button>
+        </div>
+      </div>
+
+      <div class="slider-row" data-feature-key="spatialAudio">
+        <div class="slider-head">
+          <span class="row-title-sm">Kedalaman Spatial 3D</span>
+          <span class="slider-val" id="spatialDepthVal">70%</span>
+        </div>
+        <input type="range" id="spatialDepth" min="10" max="100" step="5" value="70" />
+      </div>
+
+      <label class="row" data-feature-key="screenshot">
+        <div class="row-info">
+          <span class="row-title">Unduh Otomatis Screenshot</span>
+          <span class="row-desc">Simpan file PNG otomatis selain salin ke clipboard</span>
+        </div>
+        <input type="checkbox" class="toggle" id="screenshotAutoDownload" />
+      </label>
+    </section>
+
+    <section class="group">
+      <div class="group-title">Mini Video &amp; Document PiP</div>
+
+      <label class="row" data-feature-key="documentPiP">
+        <div class="row-info">
+          <span class="row-title">Document PiP Frameless (Pro)</span>
+          <span class="row-desc">PiP Always-on-Top dengan Speed, Booster, ±10d &amp; Subtitle</span>
+        </div>
+        <input type="checkbox" class="toggle" id="preferDocumentPiP" />
+      </label>
+
+      <label class="row" data-feature-key="documentPiP">
+        <div class="row-info">
+          <span class="row-title">Auto-Hide Bar di Document PiP</span>
+          <span class="row-desc">Sembunyikan bar kontrol PiP otomatis saat kursor keluar</span>
+        </div>
+        <input type="checkbox" class="toggle" id="pipAutoHideBar" />
+      </label>
+
+      <div class="seg-row" data-feature-key="documentPiP">
+        <span class="seg-label row-title-sm">Penempatan PiP</span>
+        <div class="seg-group" id="pipPositionGroup">
+          <button type="button" class="seg-btn" data-val="remember" title="Ingat posisi terakhir">Ingat</button>
+          <button type="button" class="seg-btn" data-val="tl" title="Kiri Atas">↖</button>
+          <button type="button" class="seg-btn" data-val="tr" title="Kanan Atas">↗</button>
+          <button type="button" class="seg-btn" data-val="center" title="Tengah">◎</button>
+          <button type="button" class="seg-btn" data-val="bl" title="Kiri Bawah">↙</button>
+          <button type="button" class="seg-btn" data-val="br" title="Kanan Bawah">↘</button>
+        </div>
+      </div>
+
+      <div class="seg-row" data-feature-key="documentPiP">
+        <span class="seg-label row-title-sm">Ukuran PiP</span>
+        <div class="seg-group" id="pipSizeGroup">
+          <button type="button" class="seg-btn" data-val="s" title="360×204">S</button>
+          <button type="button" class="seg-btn" data-val="m" title="480×270">M</button>
+          <button type="button" class="seg-btn" data-val="l" title="640×360">L</button>
+        </div>
+      </div>
+
+      <label class="row" data-feature-key="minimizePopout">
+        <div class="row-info">
+          <span class="row-title">Auto Mini-Video saat Minimize</span>
+          <span class="row-desc">Buka jendela mini otomatis saat Chrome di-minimize</span>
+        </div>
+        <input type="checkbox" class="toggle" id="autoPopoutOnMinimize" />
+      </label>
+
+      <label class="row">
+        <div class="row-info">
+          <span class="row-title">Auto-PiP saat Pindah Tab</span>
+          <span class="row-desc">Otomatis Picture-in-Picture saat beralih tab</span>
+        </div>
+        <input type="checkbox" class="toggle" id="autoPipOnTabSwitch" />
+      </label>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shortcuts">
+      <span><kbd>2× Klik</kbd> Popup</span>
+      <span><kbd>[ ] \</kbd> Speed</span>
+      <span><kbd>Alt+D</kbd> Spatial 3D</span>
+      <span><kbd>Alt+S</kbd> Screenshot</span>
+      <span><kbd>Alt+P</kbd> PiP</span>
+    </div>
+    <div class="footer-actions">
+      <button class="reset-btn" id="reset-bounds" title="Kembalikan posisi & ukuran popup ke tengah">Reset posisi</button>
+      <button class="reset-btn" id="reset-stats" title="Reset hitungan iklan">Reset statistik</button>
+    </div>
+  </footer>
+
+  <script src="../lib/motion.js"></script>
+  <script src="../shared/motion-helper.js"></script>
+  <script src="../shared/entitlements.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

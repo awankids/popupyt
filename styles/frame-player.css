@@ -1,0 +1,113 @@
+/* Frameless YouTube Watch Player Mode — aktif hanya di dalam iframe popup/popout (ytf_popup=1) */
+html.ytf-frame-mode,
+html.ytf-frame-mode body {
+  overflow: hidden !important;
+  background: #000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Sembunyikan seluruh elemen YouTube di luar player */
+html.ytf-frame-mode ytd-masthead,
+html.ytf-frame-mode #masthead-container,
+html.ytf-frame-mode #guide,
+html.ytf-frame-mode tp-yt-app-drawer,
+html.ytf-frame-mode ytd-mini-guide-renderer,
+html.ytf-frame-mode ytd-miniplayer,
+html.ytf-frame-mode #secondary,
+html.ytf-frame-mode #secondary-inner,
+html.ytf-frame-mode #below,
+html.ytf-frame-mode #related,
+html.ytf-frame-mode #comments,
+html.ytf-frame-mode #panels,
+html.ytf-frame-mode #chat-container,
+html.ytf-frame-mode #cinematics,
+html.ytf-frame-mode #cinematics-container,
+html.ytf-frame-mode ytd-merch-shelf-renderer,
+html.ytf-frame-mode ytd-popup-container,
+html.ytf-frame-mode .ytp-size-button,
+html.ytf-frame-mode .ytp-miniplayer-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/*
+ * PENTING: Jangan beri position:fixed ke ancestor/sibling (#columns, #primary, #player-container, dll.)
+ * karena dapat membuat dinding klik/hover tak terlihat di atas #movie_player!
+ * Cukup pastikan ancestor tidak mengurung stacking context #movie_player.
+ */
+html.ytf-frame-mode ytd-app,
+html.ytf-frame-mode ytd-page-manager,
+html.ytf-frame-mode #page-manager,
+html.ytf-frame-mode ytd-watch-flexy,
+html.ytf-frame-mode ytd-watch-grid,
+html.ytf-frame-mode #full-bleed-container,
+html.ytf-frame-mode #player-full-bleed-container,
+html.ytf-frame-mode #columns,
+html.ytf-frame-mode #primary,
+html.ytf-frame-mode #primary-inner,
+html.ytf-frame-mode #player,
+html.ytf-frame-mode #player-container-outer,
+html.ytf-frame-mode #player-container-inner,
+html.ytf-frame-mode #player-container,
+html.ytf-frame-mode #ytd-player,
+html.ytf-frame-mode #ytd-player #container {
+  z-index: auto !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hanya #movie_player yang mengisi 100% viewport iframe secara langsung */
+html.ytf-frame-mode #movie_player {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  z-index: 2147483640 !important;
+  background: #000 !important;
+  border-radius: 0 !important;
+  pointer-events: auto !important;
+}
+
+html.ytf-frame-mode #movie_player .html5-video-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.ytf-frame-mode #movie_player video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+/* Pastikan bar kontrol bawah (Play/Pause, Volume/Sound, Progress/Streaming Line) tampil penuh & responsif */
+html.ytf-frame-mode #movie_player .ytp-chrome-bottom {
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 0 !important;
+  width: calc(100% - 24px) !important;
+  z-index: 60 !important;
+  pointer-events: auto !important;
+}
+
+html.ytf-frame-mode #movie_player .ytp-progress-bar-container {
+  width: 100% !important;
+}

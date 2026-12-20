@@ -1,0 +1,30 @@
+/* Cosmetic YouTube Adblock — aktif hanya saat data-yt-float-adblock="on" */
+html[data-yt-float-adblock="on"] ytd-ad-slot-renderer,
+html[data-yt-float-adblock="on"] ytd-in-feed-ad-layout-renderer,
+html[data-yt-float-adblock="on"] ytd-display-ad-renderer,
+html[data-yt-float-adblock="on"] ytd-promoted-sparkles-web-renderer,
+html[data-yt-float-adblock="on"] ytd-promoted-sparkles-text-search-renderer,
+html[data-yt-float-adblock="on"] ytd-promoted-video-renderer,
+html[data-yt-float-adblock="on"] ytd-compact-promoted-video-renderer,
+html[data-yt-float-adblock="on"] ytd-banner-promo-renderer,
+html[data-yt-float-adblock="on"] ytd-statement-banner-renderer,
+html[data-yt-float-adblock="on"] ytd-video-masthead-ad-v3-renderer,
+html[data-yt-float-adblock="on"] ytd-primetime-promo-renderer,
+html[data-yt-float-adblock="on"] #masthead-ad,
+html[data-yt-float-adblock="on"] #player-ads,
+html[data-yt-float-adblock="on"] #panels ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html[data-yt-float-adblock="on"] ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+html[data-yt-float-adblock="on"] ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+html[data-yt-float-adblock="on"] .ytp-ad-overlay-container,
+html[data-yt-float-adblock="on"] .ytp-ad-text-overlay,
+html[data-yt-float-adblock="on"] .ytp-ad-image-overlay,
+html[data-yt-float-adblock="on"] .ytd-mealbar-promo-renderer,
+html[data-yt-float-adblock="on"] ytd-action-companion-ad-renderer,
+html[data-yt-float-adblock="on"] ytd-companion-slot-renderer {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

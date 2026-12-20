@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Float &amp; AdBlock — Admin Panel</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Optional PIN Lock Gate -->
+  <div class="pin-overlay" id="pin-overlay" hidden>
+    <div class="pin-card">
+      <div class="brand-logo lg">▶</div>
+      <h2>Admin Panel Terkunci</h2>
+      <p>Masukkan PIN Admin untuk membuka pengaturan Trial, Pro, dan Feature Flags.</p>
+      <form id="pin-form" class="pin-form">
+        <input type="password" id="pin-input" placeholder="Masukkan PIN..." autocomplete="off" />
+        <button type="submit" class="btn primary">Buka Admin</button>
+      </form>
+      <div class="pin-error" id="pin-error"></div>
+    </div>
+  </div>
+
+  <div class="page" id="admin-page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">▶</div>
+        <div>
+          <h1>YT Float &amp; AdBlock <span class="tag-admin">ADMIN</span></h1>
+          <p class="subtitle">Pengaturan Trial, Status Pro Version, dan Matriks Fitur Pro</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-status" id="live-status-badge">PRO AKTIF</div>
+        <div class="save-indicator" id="save-indicator">Tersimpan otomatis</div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Card 1: Pro Version & Plan Control -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Kontrol Versi Pro &amp; Paket</h2>
+            <p class="muted">Aktifkan/nonaktifkan Pro secara global atau ubah paket yang sedang berjalan.</p>
+          </div>
+        </div>
+
+        <label class="switch-row highlight">
+          <div>
+            <div class="row-title">Enable Pro Version (Master Switch)</div>
+            <div class="row-desc">Jika dimatikan, seluruh fitur bertier PRO otomatis terkunci meski paket Pro/Trial.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="proEnabled" />
+        </label>
+
+        <div class="section-label">Paket Aktif Saat Ini</div>
+        <div class="plan-cards" id="plan-cards">
+          <button type="button" class="plan-card" data-plan="free">
+            <span class="plan-name">FREE</span>
+            <span class="plan-desc">Hanya fitur tier Free yang berjalan</span>
+          </button>
+          <button type="button" class="plan-card" data-plan="trial">
+            <span class="plan-name">TRIAL</span>
+            <span class="plan-desc">Akses Pro sementara sesuai timer trial</span>
+          </button>
+          <button type="button" class="plan-card" data-plan="pro">
+            <span class="plan-name">PRO</span>
+            <span class="plan-desc">Akses penuh seluruh fitur Pro aktif</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card 2: Trial Settings -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Pengaturan Trial</h2>
+            <p class="muted">Atur durasi, aktifkan/nonaktifkan, atau simulasikan masa trial berakhir.</p>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <div>
+            <div class="row-title">Izinkan Pengguna Mulai Trial</div>
+            <div class="row-desc">Tampilkan tombol "Mulai Trial Gratis" di popup extension saat paket Free.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="trialEnabled" />
+        </label>
+
+        <div class="trial-status-box">
+          <div>
+            <div class="trial-status-label">Status Timer Trial</div>
+            <div class="trial-countdown" id="trial-countdown">Tidak aktif</div>
+            <div class="trial-meta" id="trial-meta">—</div>
+          </div>
+        </div>
+
+        <div class="trial-inputs">
+          <div class="field">
+            <label for="trialDurationDays">Durasi Default (Hari)</label>
+            <input type="number" id="trialDurationDays" min="1" max="365" value="7" />
+          </div>
+          <div class="field">
+            <label for="trialDurationMinutes">Override Tes Cepat (Menit, 0 = pakai hari)</label>
+            <input type="number" id="trialDurationMinutes" min="0" max="1440" value="0" />
+          </div>
+        </div>
+
+        <div class="preset-chips">
+          <button type="button" class="chip" data-trial-days="3">3 Hari</button>
+          <button type="button" class="chip" data-trial-days="7">7 Hari</button>
+          <button type="button" class="chip" data-trial-days="14">14 Hari</button>
+          <button type="button" class="chip" data-trial-days="30">30 Hari</button>
+          <button type="button" class="chip accent" data-trial-mins="1">Tes 1 Menit</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-start-trial">▶ Mulai Trial</button>
+          <button type="button" class="btn" id="btn-extend-trial">+7 Hari</button>
+          <button type="button" class="btn warn" id="btn-expire-trial">⏱ Simulasi Expired</button>
+          <button type="button" class="btn ghost" id="btn-reset-trial">↺ Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Card 3: Pro Feature Flags Matrix -->
+    <section class="card">
+      <div class="card-head wrap">
+        <div>
+          <h2>Matriks Fitur Pro (Feature Flags)</h2>
+          <p class="muted">
+            Pilih fitur mana saja yang diaktifkan dan tentukan apakah masuk tier <strong>FREE</strong> atau <strong>PRO</strong>.
+            <span id="feature-summary"></span>
+          </p>
+        </div>
+        <div class="preset-actions">
+          <button type="button" class="btn sm" id="preset-freemium">Preset Freemium</button>
+          <button type="button" class="btn sm" id="preset-all-pro">Semua Pro</button>
+          <button type="button" class="btn sm" id="preset-all-free">Semua Free</button>
+          <button type="button" class="btn sm" id="preset-enable-all">Aktifkan Semua</button>
+        </div>
+      </div>
+
+      <div class="feature-table" id="feature-table"></div>
+    </section>
+
+    <!-- Card 4: Admin Security & Maintenance -->
+    <section class="card">
+      <div class="card-head wrap">
+        <div>
+          <h2>Keamanan &amp; Reset Admin</h2>
+          <p class="muted">Tambahkan kunci PIN opsional untuk halaman Admin atau kembalikan konfigurasi bawaan.</p>
+        </div>
+        <div class="preset-actions">
+          <button type="button" class="btn sm" id="btn-lock-now" hidden>🔒 Kunci Sekarang</button>
+          <button type="button" class="btn sm danger" id="btn-reset-all">Reset Default Admin</button>
+        </div>
+      </div>
+
+      <div class="security-grid">
+        <label class="switch-row">
+          <div>
+            <div class="row-title">Aktifkan Kunci PIN Admin</div>
+            <div class="row-desc">Meminta PIN setiap kali halaman Admin ini dibuka.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="adminPinEnabled" />
+        </label>
+
+        <div class="pin-change-row">
+          <div class="field inline">
+            <label for="adminPinInput">PIN Admin (default: 1234)</label>
+            <input type="text" id="adminPinInput" maxlength="16" placeholder="1234" />
+          </div>
+          <button type="button" class="btn" id="btn-save-pin">Simpan PIN</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../lib/motion.js"></script>
+  <script src="../shared/motion-helper.js"></script>
+  <script src="../shared/entitlements.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
