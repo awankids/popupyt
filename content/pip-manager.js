@@ -369,19 +369,54 @@
   }
 
   function copyPlayerStylesheets(sourceDoc, targetDoc) {
+    let copiedAny = false;
     try {
-      const links = sourceDoc.querySelectorAll('link[rel="stylesheet"]');
-      links.forEach((link) => {
-        const href = link.href || '';
-        if (href.includes('player') || href.includes('www-player') || href.includes('base')) {
+      const sheets = Array.from(sourceDoc.styleSheets || []);
+      for (const sheet of sheets) {
+        const href = sheet.href || '';
+        const isPlayerSheet = href.includes('www-player') || href.includes('/s/player/');
+        if (!isPlayerSheet) continue;
+
+        try {
+          const rules = Array.from(sheet.cssRules || []);
+          if (rules.length > 0) {
+            const cssText = rules
+              .map((r) => r.cssText)
+              .join('\n')
+              .replace(/position-visibility\s*:\s*anchors-visible/g, 'position-visibility: anchor-visible');
+            const style = targetDoc.createElement('style');
+            style.textContent = cssText;
+            targetDoc.head.appendChild(style);
+            copiedAny = true;
+          }
+        } catch {
+          // Cross-origin fallback: link only player stylesheet (skip YouTube page base CSS)
           const clone = targetDoc.createElement('link');
           clone.rel = 'stylesheet';
           clone.href = href;
           targetDoc.head.appendChild(clone);
+          copiedAny = true;
         }
-      });
+      }
     } catch {
-      // Fallback styles still ensure video fills 100%
+      // Fallback styles below still ensure video fills 100%
+    }
+
+    if (!copiedAny) {
+      try {
+        const links = sourceDoc.querySelectorAll('link[rel="stylesheet"]');
+        links.forEach((link) => {
+          const href = link.href || '';
+          if (href.includes('www-player') || href.includes('/s/player/')) {
+            const clone = targetDoc.createElement('link');
+            clone.rel = 'stylesheet';
+            clone.href = href;
+            targetDoc.head.appendChild(clone);
+          }
+        });
+      } catch {
+        // Ignore
+      }
     }
   }
 
