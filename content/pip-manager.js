@@ -196,25 +196,26 @@
         background: transparent;
       }
 
-      /* True Frameless Auto-Hide Top Bar */
+      /* True Frameless Auto-Hide Top Bar — Apple Vibrancy */
       #ytf-docpip-bar {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        height: 36px;
-        padding: 0 8px;
+        height: 40px;
+        padding: 0 9px;
         display: flex;
         align-items: center;
-        gap: 4px;
-        background: linear-gradient(180deg, rgba(10, 12, 18, 0.88) 0%, rgba(10, 12, 18, 0.45) 75%, transparent 100%);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        gap: 5px;
+        background: linear-gradient(180deg, rgba(20, 20, 24, 0.86) 0%, rgba(20, 20, 24, 0.52) 72%, transparent 100%);
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
         z-index: 2147483646;
         opacity: 1;
         transform: translateY(0);
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         user-select: none;
+        -webkit-font-smoothing: antialiased;
       }
 
       body.bar-hidden #ytf-docpip-bar {
@@ -226,9 +227,10 @@
       .dp-title {
         flex: 1;
         min-width: 0;
-        font-size: 11px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.92);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        color: rgba(255, 255, 255, 0.95);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -239,47 +241,50 @@
         appearance: none;
         border: none;
         background: rgba(255, 255, 255, 0.14);
-        color: #fff;
-        height: 24px;
-        padding: 0 7px;
-        border-radius: 6px;
+        color: rgba(255, 255, 255, 0.96);
+        height: 25px;
+        padding: 0 8px;
+        border-radius: 7px;
         font-size: 10.5px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.14s ease, transform 0.1s ease;
+        transition: background 120ms ease-out, transform 90ms ease-out;
         flex-shrink: 0;
       }
 
       .dp-btn:hover {
-        background: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.26);
       }
 
       .dp-btn:active {
-        transform: scale(0.95);
+        transform: scale(0.94);
       }
 
       .dp-btn.active {
-        background: rgba(255, 77, 77, 0.58);
+        background: #0a84ff;
+        color: #fff;
       }
 
       .dp-menu {
         position: fixed;
-        top: 38px;
+        top: 42px;
         right: 8px;
-        width: 192px;
-        padding: 9px;
-        border-radius: 10px;
-        background: rgba(14, 16, 24, 0.94);
-        backdrop-filter: blur(16px);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+        width: 202px;
+        padding: 10px;
+        border-radius: 13px;
+        background: rgba(28, 28, 32, 0.88);
+        backdrop-filter: blur(26px) saturate(190%);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
         border: none;
         display: none;
         flex-direction: column;
-        gap: 7px;
+        gap: 8px;
         z-index: 2147483647;
+        transform-origin: top right;
       }
 
       .dp-menu.open {
@@ -288,32 +293,37 @@
 
       .dp-menu-label {
         font-size: 9.5px;
-        font-weight: 700;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: rgba(255, 255, 255, 0.52);
+        letter-spacing: 0.055em;
+        color: rgba(235, 235, 245, 0.56);
       }
 
       .dp-row {
         display: flex;
-        gap: 4px;
+        gap: 5px;
       }
 
       .dp-chip {
         flex: 1;
         appearance: none;
         border: none;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.11);
         color: #fff;
-        height: 26px;
-        border-radius: 6px;
+        height: 27px;
+        border-radius: 7px;
         font-size: 11px;
         font-weight: 600;
         cursor: pointer;
+        transition: background 120ms ease-out, transform 90ms ease-out;
       }
 
       .dp-chip:hover {
-        background: rgba(255, 77, 77, 0.5);
+        background: #0a84ff;
+      }
+
+      .dp-chip:active {
+        transform: scale(0.95);
       }
 
       #ytf-docpip-toast {
@@ -321,21 +331,39 @@
         left: 50%;
         bottom: 14px;
         transform: translateX(-50%);
-        background: rgba(12, 14, 22, 0.88);
-        color: #fff;
+        background: rgba(28, 28, 32, 0.88);
+        backdrop-filter: blur(18px) saturate(180%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.44), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.96);
         font-size: 11px;
         font-weight: 600;
-        padding: 5px 11px;
+        padding: 6px 12px;
         border-radius: 999px;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.18s ease;
+        transition: opacity 160ms ease;
         z-index: 2147483647;
         white-space: nowrap;
       }
 
       #ytf-docpip-toast.show {
         opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #ytf-docpip-bar {
+          transition: opacity 150ms ease;
+          transform: none !important;
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        #ytf-docpip-bar,
+        .dp-menu,
+        #ytf-docpip-toast {
+          background: #1c1c1e !important;
+          backdrop-filter: none !important;
+        }
       }
     `;
   }
@@ -455,13 +483,16 @@
           <button class="dp-chip" data-pip-size="m">M</button>
           <button class="dp-chip" data-pip-size="l">L</button>
         </div>
-        <div class="dp-menu-label">Penempatan Layar</div>
+        <div class="dp-menu-label">Pindah Sudut (via Pop-out)</div>
         <div class="dp-row">
-          <button class="dp-chip" data-pip-pos="tl" title="Kiri Atas">↖</button>
-          <button class="dp-chip" data-pip-pos="tr" title="Kanan Atas">↗</button>
-          <button class="dp-chip" data-pip-pos="center" title="Tengah">◎</button>
-          <button class="dp-chip" data-pip-pos="bl" title="Kiri Bawah">↙</button>
-          <button class="dp-chip" data-pip-pos="br" title="Kanan Bawah">↘</button>
+          <button class="dp-chip" data-pip-pos="tl" title="Buka Pop-out di Kiri Atas">↖</button>
+          <button class="dp-chip" data-pip-pos="tr" title="Buka Pop-out di Kanan Atas">↗</button>
+          <button class="dp-chip" data-pip-pos="center" title="Buka Pop-out di Tengah">◎</button>
+          <button class="dp-chip" data-pip-pos="bl" title="Buka Pop-out di Kiri Bawah">↙</button>
+          <button class="dp-chip" data-pip-pos="br" title="Buka Pop-out di Kanan Bawah">↘</button>
+        </div>
+        <div style="font-size:10px;line-height:1.35;color:rgba(235,235,245,0.52);">
+          Info: Chrome membatasi geser otomatis Document PiP. Seret bilah atas untuk geser manual, atau klik sudut di atas untuk Pop-out.
         </div>
       </div>
       <div id="ytf-docpip-toast"></div>
@@ -559,13 +590,58 @@
       }
     });
 
-    // Media Pro helper attached to sourceWin
+    // Media Pro helper attached to sourceWin — bind live PiP video so Speed/Booster/Spatial work
     const mediaPro = sourceWin.__ytFloatMediaPro || null;
     const SPEED_CYCLE = [1, 1.25, 1.5, 2, 2.5, 3, 4, 0.5];
     const BOOST_CYCLE = [100, 150, 200, 250, 300];
 
+    function getLivePiPVideo() {
+      return (
+        moviePlayer.querySelector('video.html5-main-video') ||
+        stage.querySelector('video') ||
+        video
+      );
+    }
+
+    if (mediaPro && typeof mediaPro.setExternalVideo === 'function') {
+      mediaPro.setExternalVideo(getLivePiPVideo());
+    }
+
+    function seekVideoBy(deltaSec) {
+      const liveVid = getLivePiPVideo();
+      const hasPlayerApi =
+        typeof moviePlayer.getCurrentTime === 'function' &&
+        typeof moviePlayer.seekTo === 'function';
+
+      const current = hasPlayerApi
+        ? Number(moviePlayer.getCurrentTime()) || 0
+        : liveVid
+          ? Number(liveVid.currentTime) || 0
+          : 0;
+
+      const rawDur =
+        typeof moviePlayer.getDuration === 'function'
+          ? Number(moviePlayer.getDuration())
+          : liveVid
+            ? Number(liveVid.duration)
+            : NaN;
+      const maxTime = Number.isFinite(rawDur) && rawDur > 0 ? Math.max(0, rawDur - 0.5) : Infinity;
+      const target = Math.min(maxTime, Math.max(0, current + deltaSec));
+
+      if (hasPlayerApi) {
+        try {
+          moviePlayer.seekTo(target, true);
+        } catch {
+          if (liveVid) liveVid.currentTime = target;
+        }
+      } else if (liveVid) {
+        liveVid.currentTime = target;
+      }
+    }
+
     function syncControlLabels() {
-      const rate = mediaPro ? mediaPro.getSpeed() : video.playbackRate || 1;
+      const liveVid = getLivePiPVideo();
+      const rate = mediaPro ? mediaPro.getSpeed() : (liveVid && liveVid.playbackRate) || 1;
       const boost = mediaPro ? mediaPro.getBoost() : 100;
       const spatial = mediaPro && mediaPro.getSpatialMode ? mediaPro.getSpatialMode() : 'off';
       speedBtn.textContent = `${Number(rate.toFixed(2))}×`;
@@ -581,8 +657,10 @@
     syncControlLabels();
 
     if (spatialBtn) {
-      spatialBtn.addEventListener('click', () => {
+      spatialBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (!mediaPro || !mediaPro.setSpatialMode) return;
+        if (mediaPro.setExternalVideo) mediaPro.setExternalVideo(getLivePiPVideo());
         const order = mediaPro.SPATIAL_ORDER || ['off', 'cinema', 'music', 'voice', 'gaming', '8d'];
         const cur = mediaPro.getSpatialMode();
         const next = order[(order.indexOf(cur) + 1) % order.length];
@@ -593,62 +671,82 @@
       });
     }
 
-    pipWin.document.getElementById('dp-back10').addEventListener('click', () => {
-      video.currentTime = Math.max(0, (video.currentTime || 0) - 10);
+    pipWin.document.getElementById('dp-back10').addEventListener('click', (e) => {
+      e.stopPropagation();
+      seekVideoBy(-10);
       showPipToast('-10 detik');
     });
 
-    pipWin.document.getElementById('dp-fwd10').addEventListener('click', () => {
-      const dur = Number.isFinite(video.duration) ? video.duration : Infinity;
-      video.currentTime = Math.min(dur, (video.currentTime || 0) + 10);
+    pipWin.document.getElementById('dp-fwd10').addEventListener('click', (e) => {
+      e.stopPropagation();
+      seekVideoBy(10);
       showPipToast('+10 detik');
     });
 
-    speedBtn.addEventListener('click', () => {
-      const cur = mediaPro ? mediaPro.getSpeed() : video.playbackRate || 1;
+    speedBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const liveVid = getLivePiPVideo();
+      if (mediaPro && mediaPro.setExternalVideo) mediaPro.setExternalVideo(liveVid);
+      const cur = mediaPro ? mediaPro.getSpeed() : (liveVid && liveVid.playbackRate) || 1;
       const idx = SPEED_CYCLE.findIndex((s) => Math.abs(s - cur) < 0.05);
       const next = SPEED_CYCLE[(idx + 1) % SPEED_CYCLE.length];
-      if (mediaPro) mediaPro.setSpeed(next, false);
-      else video.playbackRate = next;
+      let applied = next;
+      if (mediaPro) applied = mediaPro.setSpeed(next, false);
+      else if (liveVid) liveVid.playbackRate = next;
       syncControlLabels();
-      showPipToast(`Kecepatan: ${next}×`);
+      showPipToast(applied === next ? `Kecepatan: ${applied}×` : `🔒 Max ${applied}× (Fitur Pro)`);
     });
 
     speedBtn.addEventListener(
       'wheel',
       (e) => {
         e.preventDefault();
-        const cur = mediaPro ? mediaPro.getSpeed() : video.playbackRate || 1;
+        e.stopPropagation();
+        const liveVid = getLivePiPVideo();
+        if (mediaPro && mediaPro.setExternalVideo) mediaPro.setExternalVideo(liveVid);
+        const cur = mediaPro ? mediaPro.getSpeed() : (liveVid && liveVid.playbackRate) || 1;
         const next = Math.round(Math.min(4, Math.max(0.25, cur + (e.deltaY < 0 ? 0.25 : -0.25))) * 100) / 100;
-        if (mediaPro) mediaPro.setSpeed(next, false);
-        else video.playbackRate = next;
+        let applied = next;
+        if (mediaPro) applied = mediaPro.setSpeed(next, false);
+        else if (liveVid) liveVid.playbackRate = next;
         syncControlLabels();
-        showPipToast(`Kecepatan: ${next}×`);
+        showPipToast(`Kecepatan: ${applied}×`);
       },
       { passive: false }
     );
 
-    boostBtn.addEventListener('click', () => {
+    boostBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (!mediaPro) return;
+      if (mediaPro.setExternalVideo) mediaPro.setExternalVideo(getLivePiPVideo());
       const cur = mediaPro.getBoost();
       const idx = BOOST_CYCLE.findIndex((b) => Math.abs(b - cur) < 15);
       const next = BOOST_CYCLE[(idx + 1) % BOOST_CYCLE.length];
-      mediaPro.setBoost(next, false);
+      const applied = mediaPro.setBoost(next, false);
       syncControlLabels();
-      showPipToast(`Boost Audio: ${next}%`);
+      showPipToast(applied === next ? `Boost Audio: ${applied}%` : '🔒 Fitur Pro: Volume Booster');
     });
 
     pipWin.document.getElementById('dp-shot').addEventListener('click', async (e) => {
-      if (!video.videoWidth || !video.videoHeight) {
+      e.stopPropagation();
+      if (ENT) {
+        const check = ENT.canUseFeature(adminConfig, 'screenshot');
+        if (!check.allowed) {
+          showPipToast(ENT.getLockedReasonText(check, 'Screenshot 1-Klik'));
+          return;
+        }
+      }
+      const liveVid = getLivePiPVideo();
+      if (!liveVid || !liveVid.videoWidth || !liveVid.videoHeight) {
         showPipToast('Video belum siap');
         return;
       }
       const canvas = pipWin.document.createElement('canvas');
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
+      canvas.width = liveVid.videoWidth;
+      canvas.height = liveVid.videoHeight;
       const ctx = canvas.getContext('2d');
       try {
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        ctx.drawImage(liveVid, 0, 0, canvas.width, canvas.height);
       } catch {
         showPipToast('Tidak dapat capture frame');
         return;
@@ -669,7 +767,7 @@
         const url = URL.createObjectURL(blob);
         const a = pipWin.document.createElement('a');
         a.href = url;
-        a.download = `yt_pip_${Math.floor(video.currentTime || 0)}s.png`;
+        a.download = `yt_pip_${Math.floor(liveVid.currentTime || 0)}s.png`;
         pipWin.document.body.appendChild(a);
         a.click();
         a.remove();
@@ -692,19 +790,19 @@
     });
 
     menu.querySelectorAll('[data-pip-size]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const sz = btn.dataset.pipSize;
         const preset = PIP_SIZE_PRESETS[sz];
         if (!preset) return;
         pipSettings.pipSize = sz;
         try {
           chrome.storage.sync.set({ pipSize: sz });
-          pipWin.resizeTo(preset.width, preset.height);
+          const chromeW = Math.max(0, (pipWin.outerWidth || preset.width) - (pipWin.innerWidth || preset.width));
+          const chromeH = Math.max(0, (pipWin.outerHeight || preset.height) - (pipWin.innerHeight || preset.height));
+          pipWin.resizeTo(preset.width + chromeW, preset.height + chromeH);
         } catch {
           // Ignore
-        }
-        if (pipSettings.pipPosition !== 'remember') {
-          setTimeout(() => requestNativePiPPlacement(pipSettings.pipPosition, sz), 60);
         }
         setTimeout(syncPlayerResize, 120);
         showPipToast(`Ukuran PiP: ${sz.toUpperCase()}`);
@@ -712,7 +810,8 @@
     });
 
     menu.querySelectorAll('[data-pip-pos]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const pos = btn.dataset.pipPos;
         pipSettings.pipPosition = pos;
         try {
@@ -720,9 +819,55 @@
         } catch {
           // Ignore
         }
-        requestNativePiPPlacement(pos, pipSettings.pipSize);
-        showPipToast('Posisi PiP diperbarui');
+
+        // Open positioned Mini Pop-out window at the chosen screen corner (since Chrome blocks moving Document PiP)
+        const liveVid = getLivePiPVideo();
+        const curSec = Math.floor(
+          (typeof moviePlayer.getCurrentTime === 'function'
+            ? moviePlayer.getCurrentTime()
+            : liveVid && liveVid.currentTime) || 0
+        );
+        const videoId =
+          options.videoId ||
+          (typeof moviePlayer.getVideoData === 'function' && moviePlayer.getVideoData()?.video_id) ||
+          extractPageVideoId();
+
+        if (videoId) {
+          if (liveVid && !liveVid.paused) liveVid.pause();
+          chrome.runtime.sendMessage({
+            type: 'OPEN_POPOUT_WINDOW',
+            videoId,
+            currentTime: curSec,
+            title,
+            position: pos,
+            size: pipSettings.pipSize,
+            screen: getScreenMetrics()
+          }).catch(() => {});
+          pipWin.close();
+        } else {
+          showPipToast('Seret bilah atas PiP untuk memindahkan posisi');
+        }
       });
+    });
+
+    // Keyboard shortcuts while Document PiP has focus
+    pipWin.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        seekVideoBy(-5);
+        showPipToast('-5 detik');
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        seekVideoBy(5);
+        showPipToast('+5 detik');
+      } else if (e.key === ' ' || e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const liveVid = getLivePiPVideo();
+        if (liveVid) {
+          if (liveVid.paused) liveVid.play().catch(() => {});
+          else liveVid.pause();
+        }
+      }
     });
 
     let returnRequested = false;
@@ -741,6 +886,9 @@
       clearTimeout(barHideTimer);
       clearTimeout(toastTimer);
       activeDocPiP = null;
+      if (mediaPro && typeof mediaPro.setExternalVideo === 'function') {
+        mediaPro.setExternalVideo(null);
+      }
 
       try {
         if (placeholder && placeholder.parentNode) {

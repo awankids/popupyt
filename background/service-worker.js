@@ -225,8 +225,19 @@ chrome.windows.onRemoved.addListener((windowId) => {
   }
 });
 
-async function openMiniPopoutWindow({ videoId, currentTime = 0, title = 'YouTube Mini Video', originTabId = null }) {
+async function openMiniPopoutWindow({
+  videoId,
+  currentTime = 0,
+  title = 'YouTube Mini Video',
+  originTabId = null,
+  position = null,
+  size = null,
+  screen = null
+}) {
   if (!videoId) return null;
+  if (screen && typeof screen.availWidth === 'number') {
+    lastKnownScreen = screen;
+  }
 
   const now = Date.now();
   if (now - lastPopoutOpenedAt < 1500 && popoutWindowId !== null) {
@@ -245,13 +256,30 @@ async function openMiniPopoutWindow({ videoId, currentTime = 0, title = 'YouTube
 
   const popoutUrl = chrome.runtime.getURL(`popout/popout.html?${params.toString()}`);
 
-  // If a popout window is already open, reuse and update it
+  const settings = await getSettings();
+  const targetSize = size || settings.pipSize;
+  const targetPos = position || settings.pipPosition;
+  const preset = PIP_SIZE_PRESETS[targetSize] || PIP_SIZE_PRESETS.m;
+  // Add standard OS titlebar (~34px) so inner video viewport stays exact 16:9 frameless
+  const popoutWidth = preset.width + 16;
+  const popoutHeight = preset.height + 38;
+  const placement =
+    targetPos && targetPos !== 'remember'
+      ? computePlacementRect(targetPos, popoutWidth, popoutHeight, screen || lastKnownScreen)
+      : { width: popoutWidth, height: popoutHeight };
+
+  // If a popout window is already open, reuse, update URL, AND move/resize to requested placement
   if (popoutWindowId !== null) {
     try {
       const existingWin = await chrome.windows.get(popoutWindowId, { populate: true });
       if (existingWin && existingWin.tabs && existingWin.tabs[0]) {
         await chrome.tabs.update(existingWin.tabs[0].id, { url: popoutUrl });
-        await chrome.windows.update(popoutWindowId, { focused: true, state: 'normal' });
+        const updateOpts = { focused: true, state: 'normal', width: placement.width, height: placement.height };
+        if (typeof placement.left === 'number' && typeof placement.top === 'number') {
+          updateOpts.left = placement.left;
+          updateOpts.top = placement.top;
+        }
+        await chrome.windows.update(popoutWindowId, updateOpts);
         popoutOriginTabId = originTabId;
         return existingWin;
       }
@@ -259,15 +287,6 @@ async function openMiniPopoutWindow({ videoId, currentTime = 0, title = 'YouTube
       popoutWindowId = null;
     }
   }
-
-  const settings = await getSettings();
-  const preset = PIP_SIZE_PRESETS[settings.pipSize] || PIP_SIZE_PRESETS.m;
-  const popoutWidth = preset.width;
-  const popoutHeight = preset.height + 36;
-  const placement =
-    settings.pipPosition && settings.pipPosition !== 'remember'
-      ? computePlacementRect(settings.pipPosition, popoutWidth, popoutHeight, lastKnownScreen)
-      : { width: popoutWidth, height: popoutHeight };
 
   const createOpts = {
     url: popoutUrl,
@@ -462,7 +481,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       videoId: msg.videoId,
       currentTime: msg.currentTime || 0,
       title: msg.title || 'YouTube Mini Video',
-      originTabId: sender.tab ? sender.tab.id : null
+      originTabId: sender.tab ? sender.tab.id : null,
+      position: msg.position || null,
+      size: msg.size || null,
+      screen: msg.screen || null
     }).then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
     return true;
   }

@@ -110,6 +110,7 @@
 
   // WeakMap ensures createMediaElementSource is called at most once per <video>
   const audioNodesMap = new WeakMap();
+  let externalActiveVideo = null;
   let activeAudioGraph = null;
   let orbitRafId = null;
   let orbitAngle = 0;
@@ -207,10 +208,17 @@
   }
 
   function getActiveVideo() {
+    if (externalActiveVideo && externalActiveVideo.isConnected) {
+      return externalActiveVideo;
+    }
     const videos = Array.from(document.querySelectorAll('video'));
     const playing = videos.find((v) => !v.paused && !v.ended && v.readyState >= 1);
     if (playing) return playing;
     return document.querySelector('#movie_player video.html5-main-video') || videos[0] || null;
+  }
+
+  function setExternalVideo(videoEl) {
+    externalActiveVideo = videoEl || null;
   }
 
   function showOsd(text) {
@@ -1060,6 +1068,7 @@
   window.__ytFloatMediaPro = {
     SPATIAL_PRESETS,
     SPATIAL_ORDER,
+    setExternalVideo,
     getSpeed: () => currentSpeed,
     setSpeed,
     getBoost: () => currentBoost,

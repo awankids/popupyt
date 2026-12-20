@@ -3,32 +3,59 @@
 
   const activeControls = new WeakMap();
 
+  // Apple WWDC "Designing Fluid Interfaces" spring & timing curves:
+  // - Default UI uses critically damped springs (bounce: 0, response 0.32–0.4s)
+  // - Momentum / flick gestures add subtle bounce (~0.16–0.2) only when velocity preceded it
   const PRESETS = {
     spring: {
-      enter: { type: 'spring', stiffness: 360, damping: 25, mass: 0.85 },
-      exit: { duration: 0.18, ease: [0.4, 0, 1, 1] },
-      popover: { type: 'spring', stiffness: 460, damping: 28, mass: 0.7 },
-      snap: { type: 'spring', stiffness: 340, damping: 28, mass: 0.85 },
-      header: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-      pulse: { type: 'spring', stiffness: 440, damping: 22, mass: 0.7 }
+      enter: { type: 'spring', bounce: 0, duration: 0.38 },
+      exit: { duration: 0.18, ease: [0.32, 0, 0.67, 0] },
+      popover: { type: 'spring', bounce: 0, duration: 0.3 },
+      snap: { type: 'spring', bounce: 0, duration: 0.4 },
+      momentum: { type: 'spring', bounce: 0.16, duration: 0.42 },
+      header: { type: 'spring', bounce: 0, duration: 0.3 },
+      pulse: { type: 'spring', bounce: 0.18, duration: 0.34 }
     },
     smooth: {
       enter: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-      exit: { duration: 0.2, ease: [0.4, 0, 1, 1] },
+      exit: { duration: 0.19, ease: [0.32, 0, 0.67, 0] },
       popover: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-      snap: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-      header: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-      pulse: { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+      snap: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+      momentum: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+      header: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+      pulse: { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
     },
     snappy: {
-      enter: { type: 'spring', stiffness: 540, damping: 34, mass: 0.7 },
-      exit: { duration: 0.12, ease: [0.4, 0, 1, 1] },
-      popover: { type: 'spring', stiffness: 600, damping: 36, mass: 0.65 },
-      snap: { type: 'spring', stiffness: 480, damping: 32, mass: 0.75 },
-      header: { duration: 0.15, ease: [0.22, 1, 0.36, 1] },
-      pulse: { type: 'spring', stiffness: 560, damping: 30, mass: 0.65 }
+      enter: { type: 'spring', bounce: 0, duration: 0.26 },
+      exit: { duration: 0.12, ease: [0.32, 0, 0.67, 0] },
+      popover: { type: 'spring', bounce: 0, duration: 0.22 },
+      snap: { type: 'spring', bounce: 0, duration: 0.28 },
+      momentum: { type: 'spring', bounce: 0.14, duration: 0.32 },
+      header: { type: 'spring', bounce: 0, duration: 0.2 },
+      pulse: { type: 'spring', bounce: 0.15, duration: 0.24 }
     }
   };
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  // Apple WWDC exponential momentum projection (px/s -> projected offset px)
+  function project(initialVelocity, decelerationRate = 0.994) {
+    return ((initialVelocity / 1000) * decelerationRate) / (1 - decelerationRate);
+  }
+
+  // Apple WWDC progressive rubber-banding at soft boundaries
+  function rubberband(overshoot, dimension, constant = 0.55) {
+    const dim = Math.max(1, Math.abs(dimension));
+    return (overshoot * dim * constant) / (dim + constant * Math.abs(overshoot));
+  }
 
   function getMotionApi() {
     return root.Motion && typeof root.Motion.animate === 'function' ? root.Motion : null;
@@ -91,7 +118,34 @@
     }
 
     const M = getMotionApi();
-    const transition = opts.transition || getTransition(opts.preset || 'spring', opts.kind || 'enter');
+
+    // Respect OS prefers-reduced-motion: replace spatial springs with crisp opacity cross-fade
+    if (prefersReducedMotion()) {
+      const reducedKeyframes = {};
+      for (const [prop, val] of Object.entries(keyframes)) {
+        if (prop === 'opacity') {
+          reducedKeyframes.opacity = val;
+        } else {
+          applyFinalValues(el, { [prop]: val });
+        }
+      }
+      if (!('opacity' in reducedKeyframes)) {
+        return Promise.resolve();
+      }
+      try {
+        const controls = M.animate(el, reducedKeyframes, { duration: 0.16, ease: 'easeOut' });
+        activeControls.set(el, controls);
+        return controls && controls.finished ? controls.finished.catch(() => {}) : Promise.resolve();
+      } catch {
+        applyFinalValues(el, keyframes);
+        return Promise.resolve();
+      }
+    }
+
+    const baseTransition = opts.transition || getTransition(opts.preset || 'spring', opts.kind || 'enter');
+    const transition = opts.velocity !== undefined
+      ? { ...baseTransition, velocity: opts.velocity }
+      : baseTransition;
 
     try {
       const controls = M.animate(el, keyframes, transition);
@@ -112,14 +166,14 @@
     const list = Array.from(elements || []).filter(Boolean);
     if (list.length === 0) return Promise.resolve();
 
-    if (!isMotionActive(opts)) {
+    if (!isMotionActive(opts) || prefersReducedMotion()) {
       list.forEach((el) => applyFinalValues(el, keyframes));
       return Promise.resolve();
     }
 
     const M = getMotionApi();
     const base = opts.transition || getTransition(opts.preset || 'spring', opts.kind || 'enter');
-    const step = typeof opts.stagger === 'number' ? opts.stagger : 0.045;
+    const step = typeof opts.stagger === 'number' ? opts.stagger : 0.04;
 
     try {
       const delayOpt = typeof M.stagger === 'function' ? M.stagger(step) : 0;
@@ -138,6 +192,9 @@
 
   root.__ytFloatMotion = {
     PRESETS,
+    prefersReducedMotion,
+    project,
+    rubberband,
     isMotionActive,
     getTransition,
     animateEl,

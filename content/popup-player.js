@@ -199,7 +199,9 @@
       inset: 0;
       z-index: 2147483647;
       pointer-events: none;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-optical-sizing: auto;
     }
 
     * {
@@ -211,24 +213,23 @@
       inset: 0;
       background: transparent;
       pointer-events: none;
-      transition: background 0.16s ease, backdrop-filter 0.16s ease;
+      transition: background 0.22s ease, backdrop-filter 0.22s ease;
     }
 
     .ytf-window {
       position: fixed;
       display: block;
       pointer-events: auto;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      background: rgba(10, 12, 18, 0.25);
+      background: #000;
       border: none;
-      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56), 0 8px 24px rgba(0, 0, 0, 0.32);
       min-width: 320px;
       min-height: 180px;
       max-width: calc(100vw - 24px);
       max-height: calc(100vh - 24px);
       opacity: 0;
-      will-change: transform, opacity;
     }
 
     /* Invisible slim hover trigger at the top edge when header is hidden */
@@ -237,33 +238,37 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 18px;
+      height: 20px;
       z-index: 22;
       pointer-events: auto;
       background: transparent;
     }
 
-    /* Floating overlay header for True Frameless experience */
+    /* Apple Vibrancy Floating Overlay Header (scroll-edge gradient, zero hard divider) */
     .ytf-header {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 40px;
+      height: 44px;
       padding: 0 10px 0 12px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      background: linear-gradient(180deg, rgba(10, 12, 18, 0.86) 0%, rgba(10, 12, 18, 0.52) 72%, rgba(10, 12, 18, 0) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      gap: 8px;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 20, 24, 0.84) 0%,
+        rgba(20, 20, 24, 0.56) 68%,
+        rgba(20, 20, 24, 0) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: none;
-      color: #f4f6fb;
+      color: rgba(255, 255, 255, 0.96);
       cursor: grab;
       user-select: none;
       z-index: 25;
       opacity: 1;
-      will-change: transform, opacity;
     }
 
     .ytf-header:active {
@@ -274,33 +279,35 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #ff3b3b, #ff6b3b);
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #ff453a, #ff6961);
       color: #fff;
-      font-size: 10px;
-      font-weight: 700;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(255, 69, 58, 0.35);
     }
 
     .ytf-title {
       flex: 1;
       min-width: 0;
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
     .ytf-opacity-wrap {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 7px;
+      gap: 6px;
+      height: 26px;
+      padding: 0 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: none;
@@ -308,15 +315,17 @@
 
     .ytf-opacity-slider {
       width: 54px;
-      height: 4px;
-      accent-color: #ff4d4d;
+      height: 3px;
+      accent-color: #0a84ff;
       cursor: pointer;
       margin: 0;
     }
 
     .ytf-opacity-val {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.85);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.88);
       min-width: 28px;
       text-align: right;
       font-variant-numeric: tabular-nums;
@@ -329,22 +338,31 @@
       flex-shrink: 0;
     }
 
+    /* Instant pointer-down response (Apple §1 Response) */
     .ytf-btn {
       appearance: none;
       border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #f4f6fb;
+      background: rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.95);
       height: 26px;
-      padding: 0 8px;
-      border-radius: 7px;
+      padding: 0 9px;
+      border-radius: 8px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: -0.005em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 120ms ease-out, transform 90ms ease-out;
+    }
+
+    .ytf-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .ytf-btn:hover {
@@ -352,11 +370,12 @@
     }
 
     .ytf-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .ytf-btn.active {
-      background: rgba(255, 77, 77, 0.45);
+      background: rgba(10, 132, 255, 0.82);
+      color: #fff;
     }
 
     .ytf-btn.icon-only {
@@ -365,40 +384,52 @@
     }
 
     .ytf-btn.close:hover {
-      background: rgba(239, 68, 68, 0.88);
+      background: rgba(255, 69, 58, 0.9);
+      color: #fff;
     }
 
-    /* Compact Layout / Snap / Size popover menu */
-    .ytf-layout-menu {
+    /* Apple Material Popovers — anchored transform-origin, vibrant dark glass */
+    .ytf-layout-menu,
+    .ytf-media-menu {
       position: absolute;
-      top: 44px;
-      right: 10px;
-      width: 214px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(14, 16, 24, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      top: 48px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(28, 28, 32, 0.84);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.56), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
       border: none;
-      color: #f2f4fa;
+      color: rgba(255, 255, 255, 0.96);
       z-index: 30;
       display: none;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       user-select: none;
+      transform-origin: top right;
     }
 
-    .ytf-layout-menu.open {
+    .ytf-layout-menu {
+      right: 10px;
+      width: 222px;
+    }
+
+    .ytf-media-menu {
+      right: 54px;
+      width: 256px;
+    }
+
+    .ytf-layout-menu.open,
+    .ytf-media-menu.open {
       display: flex;
     }
 
     .ytf-menu-label {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 0.055em;
+      color: rgba(235, 235, 245, 0.58);
     }
 
     .ytf-menu-row {
@@ -411,80 +442,61 @@
       appearance: none;
       border: none;
       background: rgba(255, 255, 255, 0.1);
-      color: #f4f6fb;
+      color: rgba(255, 255, 255, 0.94);
       height: 28px;
-      border-radius: 7px;
-      font-size: 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: 600;
+      letter-spacing: -0.005em;
       cursor: pointer;
-      transition: background 0.14s ease, transform 0.1s ease;
+      transition: background 120ms ease-out, transform 90ms ease-out;
     }
 
     .ytf-chip:hover {
-      background: rgba(255, 77, 77, 0.42);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .ytf-chip:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .ytf-menu-action {
       appearance: none;
       border: none;
       background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.9);
-      padding: 7px 9px;
-      border-radius: 8px;
-      font-size: 11px;
+      color: rgba(255, 255, 255, 0.94);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background 0.14s ease;
+      transition: background 120ms ease-out, transform 90ms ease-out;
     }
 
     .ytf-menu-action:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .ytf-menu-action:active {
+      transform: scale(0.98);
     }
 
     .ytf-pill-status {
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.85);
     }
 
     .ytf-pill-status.on {
-      background: rgba(255, 77, 77, 0.55);
-      color: #fff;
-    }
-
-    /* Media Pro popover (Speed up to 4x + Volume Booster 300%) */
-    .ytf-media-menu {
-      position: absolute;
-      top: 44px;
-      right: 54px;
-      width: 244px;
-      padding: 11px;
-      border-radius: 12px;
-      background: rgba(14, 16, 24, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      border: none;
-      color: #f2f4fa;
-      z-index: 30;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
-      user-select: none;
-    }
-
-    .ytf-media-menu.open {
-      display: flex;
+      background: #30d158;
+      color: #06210d;
     }
 
     .ytf-media-head {
@@ -494,9 +506,9 @@
     }
 
     .ytf-media-val {
-      font-size: 11px;
-      font-weight: 700;
-      color: #ff7a7a;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64d2ff;
       font-variant-numeric: tabular-nums;
     }
 
@@ -513,18 +525,18 @@
     }
 
     .ytf-chip.selected {
-      background: rgba(255, 77, 77, 0.6);
+      background: #0a84ff;
       color: #fff;
     }
 
     .ytf-chip.spatial-selected {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.72), rgba(139, 92, 246, 0.72));
+      background: linear-gradient(135deg, #0a84ff, #5e5ce6);
       color: #fff;
     }
 
     .ytf-boost-slider {
       width: 100%;
-      accent-color: #ff4d4d;
+      accent-color: #0a84ff;
       cursor: pointer;
       margin: 2px 0;
     }
@@ -551,18 +563,18 @@
 
     .ytf-error-banner {
       position: absolute;
-      inset: 12px;
+      inset: 14px;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       text-align: center;
-      padding: 16px;
-      border-radius: 10px;
-      background: rgba(15, 18, 28, 0.88);
-      backdrop-filter: blur(12px);
-      color: #f4f6fb;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(24, 24, 28, 0.9);
+      backdrop-filter: blur(22px) saturate(180%);
+      color: rgba(255, 255, 255, 0.96);
       border: none;
       z-index: 15;
     }
@@ -575,61 +587,90 @@
       margin: 0;
       font-size: 13px;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(235, 235, 245, 0.8);
       max-width: 340px;
     }
 
     .ytf-error-cta {
       appearance: none;
       border: 0;
-      background: #ff3b3b;
+      background: #0a84ff;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: background 120ms ease-out, transform 90ms ease-out;
     }
 
     .ytf-error-cta:hover {
-      background: #e12d2d;
+      background: #409cff;
+    }
+
+    .ytf-error-cta:active {
+      transform: scale(0.96);
     }
 
     .ytf-toast {
       position: absolute;
       left: 50%;
-      bottom: 14px;
+      bottom: 16px;
       transform: translateX(-50%);
-      background: rgba(14, 16, 24, 0.88);
-      color: #fff;
-      padding: 6px 12px;
+      background: rgba(28, 28, 32, 0.86);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.96);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
       border: none;
       opacity: 0;
       pointer-events: none;
       white-space: nowrap;
       z-index: 28;
-      will-change: transform, opacity;
     }
 
     .ytf-resize-handle {
       position: absolute;
       right: 0;
       bottom: 0;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       cursor: nwse-resize;
       z-index: 26;
       opacity: 0;
-      transition: opacity 0.15s ease;
-      background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.12) 100%);
-      border-bottom-right-radius: 14px;
+      transition: opacity 150ms ease;
+      background: linear-gradient(135deg, transparent 52%, rgba(255, 255, 255, 0.36) 52%, rgba(255, 255, 255, 0.1) 100%);
+      border-bottom-right-radius: 16px;
     }
 
     .ytf-resize-handle:hover {
       opacity: 1;
-      background: linear-gradient(135deg, transparent 45%, rgba(255, 85, 85, 0.88) 45%);
+      background: linear-gradient(135deg, transparent 48%, rgba(10, 132, 255, 0.88) 48%);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .ytf-header,
+      .ytf-layout-menu,
+      .ytf-media-menu,
+      .ytf-toast,
+      .ytf-error-banner {
+        background: #1c1c1e !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .ytf-layout-menu,
+      .ytf-media-menu {
+        background: #141416;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38), 0 18px 44px rgba(0, 0, 0, 0.65);
+      }
     }
   `;
 
@@ -1283,6 +1324,7 @@
           sourceDocument: iframeEl.contentDocument,
           sourceWindow: iframeEl.contentWindow,
           video,
+          videoId: currentVideo ? currentVideo.videoId : null,
           title: currentVideo ? currentVideo.title : 'YouTube Video',
           isFromPopup: true,
           onEnter: () => {
@@ -1400,21 +1442,35 @@
       <div class="ytf-window" id="ytf-window" role="dialog" aria-label="YouTube Floating Player">
         <div class="ytf-hover-zone" id="ytf-hover-zone"></div>
         <div class="ytf-header" id="ytf-header" title="Seret untuk memindahkan popup">
-          <span class="ytf-badge">▶</span>
+          <span class="ytf-badge" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2v7.6a.6.6 0 0 0 .92.5l6.1-3.8a.6.6 0 0 0 0-1L3.92 1.7A.6.6 0 0 0 3 2.2z"/></svg>
+          </span>
           <span class="ytf-title" id="ytf-title">YouTube Popup</span>
           <div class="ytf-opacity-wrap" title="Atur tingkat blur backdrop (0% - 100%)">
             <input type="range" class="ytf-opacity-slider" id="ytf-opacity" min="0" max="100" value="40" />
             <span class="ytf-opacity-val" id="ytf-opacity-val">40%</span>
           </div>
           <div class="ytf-actions">
-            <button class="ytf-btn" id="ytf-media-btn" title="Speed (hingga 4×) & Volume Booster (300%) — Scroll untuk ubah cepat">1×</button>
-            <button class="ytf-btn icon-only" id="ytf-shot-btn" title="Screenshot 1-Klik (Shift+Klik = Unduh PNG)">📷</button>
-            <button class="ytf-btn icon-only" id="ytf-layout-btn" title="Ukuran, Snap Sudut & Auto-Hide Header">⊞</button>
-            <button class="ytf-btn icon-only" id="ytf-backdrop-btn" title="Toggle Backdrop Transparan / Blur">◐</button>
-            <button class="ytf-btn" id="ytf-pip-btn" title="Pin Mini Video (PiP - Always on Top saat minimize)">PiP</button>
-            <button class="ytf-btn icon-only" id="ytf-popout-btn" title="Buka di Jendela Mini Terpisah">❐</button>
-            <button class="ytf-btn icon-only" id="ytf-open-btn" title="Buka halaman YouTube penuh">↗</button>
-            <button class="ytf-btn icon-only close" id="ytf-close-btn" title="Tutup (Esc)">✕</button>
+            <button class="ytf-btn" id="ytf-media-btn" title="Speed (hingga 4×), Spatial 3D & Booster (300%) — Scroll untuk ubah cepat">1×</button>
+            <button class="ytf-btn icon-only" id="ytf-shot-btn" title="Screenshot 1-Klik (Shift+Klik = Unduh PNG)" aria-label="Screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button class="ytf-btn icon-only" id="ytf-layout-btn" title="Ukuran, Snap Sudut & Auto-Hide Header" aria-label="Layout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button class="ytf-btn icon-only" id="ytf-backdrop-btn" title="Toggle Backdrop Blur" aria-label="Backdrop Blur">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+            </button>
+            <button class="ytf-btn" id="ytf-pip-btn" title="Document PiP Frameless (Always-on-Top saat minimize)">PiP</button>
+            <button class="ytf-btn icon-only" id="ytf-popout-btn" title="Buka di Jendela Mini Terpisah" aria-label="Mini Pop-out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="11" y="11" width="7" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="ytf-btn icon-only" id="ytf-open-btn" title="Buka halaman YouTube penuh" aria-label="Buka di YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </button>
+            <button class="ytf-btn icon-only close" id="ytf-close-btn" title="Tutup (Esc)" aria-label="Tutup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
           </div>
         </div>
         <div class="ytf-media-menu" id="ytf-media-menu">
@@ -1756,38 +1812,115 @@
     document.documentElement.appendChild(hostEl);
   }
 
+  // Apple Fluid Drag: 1:1 pointer capture, soft edge rubber-banding (§9),
+  // and velocity-projected momentum throw on release (§5 + §6)
   function startDrag(e) {
     e.preventDefault();
+    if (MOT) MOT.stop(windowEl);
+    if (headerEl && typeof headerEl.setPointerCapture === 'function') {
+      try {
+        headerEl.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture issues
+      }
+    }
+
     const rect = windowEl.getBoundingClientRect();
     const offsetX = e.clientX - rect.left;
     const offsetY = e.clientY - rect.top;
+    const width = rect.width;
+    const height = rect.height;
+    const margin = 12;
+
     iframeEl.classList.add('dragging');
     isDraggingOrResizing = true;
     userMovedOrResized = true;
     clearTimeout(hideHeaderTimer);
 
-    function onMove(ev) {
-      const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
-      const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
-      const nextLeft = Math.min(maxLeft, Math.max(8, ev.clientX - offsetX));
-      const nextTop = Math.min(maxTop, Math.max(8, ev.clientY - offsetY));
-      windowEl.style.left = `${nextLeft}px`;
-      windowEl.style.top = `${nextTop}px`;
+    const history = [{ x: rect.left, y: rect.top, t: performance.now() }];
+
+    function applyRubberAxis(raw, min, max, dim) {
+      if (raw < min) {
+        const over = raw - min;
+        return min + (MOT ? MOT.rubberband(over, dim, 0.55) : over * 0.25);
+      }
+      if (raw > max) {
+        const over = raw - max;
+        return max + (MOT ? MOT.rubberband(over, dim, 0.55) : over * 0.25);
+      }
+      return raw;
     }
 
-    function onUp() {
+    function onMove(ev) {
+      const maxLeft = Math.max(margin, window.innerWidth - width - margin);
+      const maxTop = Math.max(margin, window.innerHeight - height - margin);
+      const rawLeft = ev.clientX - offsetX;
+      const rawTop = ev.clientY - offsetY;
+      const nextLeft = applyRubberAxis(rawLeft, margin, maxLeft, width);
+      const nextTop = applyRubberAxis(rawTop, margin, maxTop, height);
+
+      windowEl.style.left = `${nextLeft}px`;
+      windowEl.style.top = `${nextTop}px`;
+
+      const now = performance.now();
+      history.push({ x: nextLeft, y: nextTop, t: now });
+      while (history.length > 6 && now - history[0].t > 90) {
+        history.shift();
+      }
+    }
+
+    function onUp(ev) {
       iframeEl.classList.remove('dragging');
       isDraggingOrResizing = false;
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
-      persistCurrentBounds(true);
-      if (settings.autoHideHeader && !isPointerOverHeader) {
+      window.removeEventListener('pointercancel', onUp);
+      if (headerEl && typeof headerEl.releasePointerCapture === 'function') {
+        try {
+          headerEl.releasePointerCapture(ev.pointerId);
+        } catch {
+          // Ignore
+        }
+      }
+
+      const curRect = windowEl.getBoundingClientRect();
+      const first = history[0];
+      const last = history[history.length - 1];
+      const dt = Math.max(16, (last.t - first.t) / 1000);
+      const vx = (last.x - first.x) / dt;
+      const vy = (last.y - first.y) / dt;
+      const speed = Math.hypot(vx, vy);
+
+      const maxLeft = Math.max(margin, window.innerWidth - width - margin);
+      const maxTop = Math.max(margin, window.innerHeight - height - margin);
+      const isOutOfBounds =
+        curRect.left < margin || curRect.left > maxLeft || curRect.top < margin || curRect.top > maxTop;
+
+      if (MOT && MOT.isMotionActive(motionOpts('momentum')) && (speed > 420 || isOutOfBounds)) {
+        const projX = speed > 420 ? curRect.left + MOT.project(vx, 0.992) : curRect.left;
+        const projY = speed > 420 ? curRect.top + MOT.project(vy, 0.992) : curRect.top;
+        const targetLeft = Math.min(maxLeft, Math.max(margin, Math.round(projX)));
+        const targetTop = Math.min(maxTop, Math.max(margin, Math.round(projY)));
+
+        const kind = speed > 420 ? 'momentum' : 'snap';
+        animateNode(
+          windowEl,
+          { left: `${targetLeft}px`, top: `${targetTop}px` },
+          kind
+        ).then(() => persistCurrentBounds(true));
+      } else {
+        applyBounds({ left: curRect.left, top: curRect.top, width, height }, false);
+        persistCurrentBounds(true);
+      }
+
+      if (isAutoHideEffective() && !isPointerOverHeader) {
         revealHeader(1300);
       }
     }
 
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
   }
 
   function startResize(e) {
