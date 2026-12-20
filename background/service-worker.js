@@ -492,15 +492,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'RETURN_TO_TAB') {
     (async () => {
       const tabId = msg.tabId ? Number(msg.tabId) : popoutOriginTabId;
+      let targetWindowId = null;
       if (tabId) {
         try {
           const tab = await chrome.tabs.get(tabId);
           if (tab && tab.windowId) {
+            targetWindowId = tab.windowId;
             await chrome.windows.update(tab.windowId, { state: 'normal', focused: true });
             await chrome.tabs.update(tabId, { active: true });
-            chrome.tabs.sendMessage(tabId, {
+            await chrome.tabs.sendMessage(tabId, {
               type: 'RESUME_VIDEO_AT',
               videoId: msg.videoId,
+              title: msg.title || 'YouTube Video',
               currentTime: msg.currentTime || 0
             }).catch(() => {});
           }
@@ -508,10 +511,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           // Tab might have been closed
         }
       }
-      if (popoutWindowId !== null) {
-        chrome.windows.remove(popoutWindowId).catch(() => {});
-        popoutWindowId = null;
+      const winToClose = popoutWindowId || (sender.tab ? sender.tab.windowId : null);
+      if (winToClose && winToClose !== targetWindowId) {
+        chrome.windows.remove(winToClose).catch(() => {});
       }
+      popoutWindowId = null;
+      popoutOriginTabId = null;
       sendResponse({ ok: true });
     })();
     return true;

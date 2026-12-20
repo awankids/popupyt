@@ -80,6 +80,29 @@
       applyFrameClass();
       setTimeout(triggerPlayerResize, 350);
     });
+
+    // Report exact playback time to parent window (used by Mini Pop-out for accurate Return-to-Tab sync)
+    setInterval(() => {
+      try {
+        const player = document.getElementById('movie_player');
+        const video = document.querySelector('#movie_player video.html5-main-video, video');
+        const currentTime =
+          player && typeof player.getCurrentTime === 'function'
+            ? Math.floor(player.getCurrentTime() || 0)
+            : video && Number.isFinite(video.currentTime)
+              ? Math.floor(video.currentTime)
+              : null;
+        if (currentTime !== null) {
+          const urlVid = new URLSearchParams(window.location.search).get('v');
+          window.parent.postMessage(
+            { type: 'YTF_POPOUT_TIME', currentTime, videoId: urlVid || null },
+            '*'
+          );
+        }
+      } catch {
+        // Ignore
+      }
+    }, 1000);
   }
 
   if (document.readyState === 'loading') {

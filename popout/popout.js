@@ -30,7 +30,19 @@
   }
 
   const startedAt = Date.now();
+  let lastExactTime = null;
+  let activeVideoId = videoId;
   let hideTimer = null;
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'YTF_POPOUT_TIME') return;
+    if (typeof e.data.currentTime === 'number' && Number.isFinite(e.data.currentTime)) {
+      lastExactTime = Math.max(0, Math.floor(e.data.currentTime));
+    }
+    if (e.data.videoId) {
+      activeVideoId = e.data.videoId;
+    }
+  });
   let pointerOverBar = false;
   let menuOpen = false;
   let currentSize = 'm';
@@ -142,6 +154,9 @@
   }
 
   function estimateCurrentTime() {
+    if (typeof lastExactTime === 'number') {
+      return lastExactTime;
+    }
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
     return startTime + Math.max(0, elapsed);
   }
@@ -150,16 +165,18 @@
     chrome.runtime.sendMessage({
       type: 'RETURN_TO_TAB',
       tabId: originTabId ? Number(originTabId) : null,
-      videoId,
+      videoId: activeVideoId || videoId,
+      title,
       currentTime: estimateCurrentTime()
     }).catch(() => {});
   });
 
   openYtBtn.addEventListener('click', () => {
-    if (!videoId) return;
+    const vid = activeVideoId || videoId;
+    if (!vid) return;
     const t = estimateCurrentTime();
     chrome.tabs.create({
-      url: `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}${t > 1 ? `&t=${t}s` : ''}`
+      url: `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${t > 1 ? `&t=${t}s` : ''}`
     });
     window.close();
   });

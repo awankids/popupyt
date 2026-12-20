@@ -1278,6 +1278,44 @@
     return 0;
   }
 
+  function resumePopupVideoAt(seconds) {
+    if (!isOpen) return false;
+    const video = getIframeVideo();
+    let player = null;
+    try {
+      player = iframeEl && iframeEl.contentDocument ? iframeEl.contentDocument.getElementById('movie_player') : null;
+    } catch {
+      player = null;
+    }
+    const sec = Math.max(0, Number(seconds) || 0);
+    if (sec > 0) {
+      if (player && typeof player.seekTo === 'function') {
+        try {
+          player.seekTo(sec, true);
+        } catch {
+          if (video) video.currentTime = sec;
+        }
+      } else if (video) {
+        try {
+          video.currentTime = sec;
+        } catch {
+          // Ignore
+        }
+      }
+    }
+    if (video && video.paused) {
+      video.play().catch(() => {});
+    }
+    if (hostEl) {
+      hostEl.style.display = 'block';
+      hostEl.style.pointerEvents = 'auto';
+    }
+    if (backdropEl) {
+      backdropEl.style.pointerEvents = 'auto';
+    }
+    return true;
+  }
+
   function pausePopupVideo() {
     const video = getIframeVideo();
     if (video && !video.paused) {
@@ -2254,6 +2292,7 @@
     close: closePopup,
     isOpen: () => isOpen,
     pause: pausePopupVideo,
+    resumeAt: resumePopupVideoAt,
     requestPiP: triggerPiPFromPopup,
     resetBounds: resetSavedBounds,
     getState: () => {

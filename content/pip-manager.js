@@ -1154,16 +1154,56 @@
 
       if (msg.type === 'RESUME_VIDEO_AT') {
         const targetId = msg.videoId;
-        const targetTime = Number(msg.currentTime) || 0;
-        const pageId = extractPageVideoId();
-        if (pageId && pageId === targetId) {
-          const video = getActiveVideoElement();
-          if (video) {
-            if (targetTime > 0) video.currentTime = targetTime;
-            video.play().catch(() => {});
+        const targetTime = Math.max(0, Number(msg.currentTime) || 0);
+        const targetTitle = msg.title || 'YouTube Video';
+
+        // 1. If Transparent Popup is already open on the same video, seek & resume immediately (no reload)
+        if (window.__ytFloatPopup && window.__ytFloatPopup.isOpen()) {
+          const st = window.__ytFloatPopup.getState();
+          if (st && st.videoId === targetId && typeof window.__ytFloatPopup.resumeAt === 'function') {
+            window.__ytFloatPopup.resumeAt(targetTime);
+            sendResponse({ ok: true, mode: 'popup-resume' });
+            return true;
           }
         }
-        sendResponse({ ok: true });
+
+        // 2. If current tab is the matching /watch page, seek & resume natively
+        const pageId = extractPageVideoId();
+        if (pageId && pageId === targetId) {
+          const player = document.getElementById('movie_player');
+          const video = getActiveVideoElement();
+          if (targetTime > 0) {
+            if (player && typeof player.seekTo === 'function') {
+              try {
+                player.seekTo(targetTime, true);
+              } catch {
+                if (video) video.currentTime = targetTime;
+              }
+            } else if (video) {
+              video.currentTime = targetTime;
+            }
+          }
+          if (video) {
+            video.play().catch(() => {});
+          }
+          sendResponse({ ok: true, mode: 'page-resume' });
+          return true;
+        }
+
+        // 3. Otherwise (e.g. YouTube Home/Search where popup was closed when moving to Pop-out),
+        // reopen seamlessly in the Transparent Popup at the exact timestamp!
+        if (targetId && window.__ytFloatPopup && typeof window.__ytFloatPopup.open === 'function') {
+          window.__ytFloatPopup.open({
+            videoId: targetId,
+            title: targetTitle,
+            startTime: targetTime,
+            isShort: false
+          });
+          sendResponse({ ok: true, mode: 'popup-reopen' });
+          return true;
+        }
+
+        sendResponse({ ok: false });
         return true;
       }
 
